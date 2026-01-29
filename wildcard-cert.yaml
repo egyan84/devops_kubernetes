@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-nip-cert
+  namespace: default
+spec:
+  secretName: wildcard-nip-tls
+  issuerRef:
+    name: selfsigned
+    kind: ClusterIssuer
+  dnsNames:
+  - "*.192-168-56-10.nip.io"
